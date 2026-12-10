@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>আজকে বাংলাদেশ | বাংলা সংবাদপত্র</title>
+    <meta name="description" content="আজকে বাংলাদেশে পড়ুন জাতীয়, আন্তর্জাতিক, অর্থনীতি, খেলাধুলা ও বিনোদনের সর্বশেষ সংবাদ।" />
+    <link rel="icon" href="/images/ajke-bangladesh.webp" />
+    <script>
+      try {
+        if (localStorage.getItem("ajke-theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+          document.documentElement.classList.add("dark");
+        }
+      } catch {}
+    </script>
+  </head>
+  <body class="min-h-full flex flex-col">
+    <div id="root" class="contents"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
