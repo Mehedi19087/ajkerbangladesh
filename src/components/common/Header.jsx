@@ -14,7 +14,7 @@ const editions = [
   { href: "/photostory", label: "ছবি" },
   { href: "/tube", label: "ভিডিও" },
   { href: "/archive-calendar", label: "আর্কাইভ" },
-  { href: "/print", label: "প্রিন্ট সংস্করণ" },
+  { href: "/print", label: "ই-পেপার" },
   { href: "/en", label: "English" },
   { href: "/about", label: "আমাদের সম্পর্কে" },
   { href: "/admin/login", label: "অ্যাডমিন" },
@@ -90,7 +90,7 @@ export default function Header({ english = false }) {
           <button className="publication-icon" type="button" onClick={() => setPanel("search")} aria-label="সংবাদ খুঁজুন">
             <Search size={21} />
           </button>
-          <Link href="/print" className="publication-edition"><Newspaper size={18} aria-hidden="true" />প্রিন্ট সংস্করণ</Link>
+          <Link href="/print" className="publication-edition"><Newspaper size={18} aria-hidden="true" />ই-পেপার</Link>
         </div>
       </div>
       <nav className="publication-nav" aria-label="প্রধান নেভিগেশন">
