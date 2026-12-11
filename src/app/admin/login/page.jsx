@@ -38,7 +38,6 @@ export default function AdminLoginPage() {
             <img className="publication-logo !w-[190px]" src="/images/ajke-bangladesh.webp" alt="আজকে বাংলাদেশ" width={1086} height={362} />
           </Link>
           <h1 className="mt-4 text-xl font-bold text-[#17291e]">নিউজরুমে প্রবেশ</h1>
-          {import.meta.env.DEV && import.meta.env.MODE === "newsroom-preview" && <p className="cms-local-preview mt-3">লোকাল প্রিভিউ · নমুনা অ্যাকাউন্ট</p>}
         </div>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>

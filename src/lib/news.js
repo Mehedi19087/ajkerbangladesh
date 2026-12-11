@@ -1,12 +1,9 @@
 import { normalizeArticle, decodeSegment } from "./news-format.js";
 import { categoryOrder, DEFAULT_CATEGORIES } from "./navigation.js";
 
-import { API_BASE, DEMO_MODE, TENANT_SLUG } from "./news-config.js";
+import { API_BASE, TENANT_SLUG } from "./news-config.js";
 
-import { demoArticles, demoCategories } from "../data/demo-news.js";
-
-export async function newsRequest(path, options = {}, { apiBase = API_BASE, tenant = TENANT_SLUG, demo = DEMO_MODE } = {}) {
-  if (demo) return [];
+export async function newsRequest(path, options = {}, { apiBase = API_BASE, tenant = TENANT_SLUG } = {}) {
   if (!tenant) throw new Error("News tenant is not configured");
   const response = await fetch(`${apiBase}/api/news/${path}`, {
     ...options,
@@ -39,7 +36,6 @@ async function list(path, signal) {
 }
 
 export async function getCategories(signal) {
-  if (DEMO_MODE) return demoCategories;
   const fetchedCategories = (await list("categories/", signal)).map((category) => ({
     id: category.id,
     name: category.name,
@@ -65,7 +61,6 @@ export async function getCategories(signal) {
 }
 
 export async function getArticles(signal) {
-  if (DEMO_MODE) return demoArticles();
   const rows = await list("articles/", signal);
   return rows
     .filter((article) => !article.status || article.status === "PUBLISHED")
@@ -77,10 +72,6 @@ export async function getArticle(slug, signal, config) {
   const id = decodeSegment(slug);
   if (!id || id === "." || id === ".." || /[/\\]/.test(id)) {
     return { article: null, error: false, notFound: true };
-  }
-  if (config?.demo ?? DEMO_MODE) {
-    const article = demoArticles().find((item) => item.id === id);
-    return { article: article || null, error: false, notFound: !article };
   }
   try {
     const article = await newsRequest(`articles/${encodeURIComponent(id)}/`, { signal }, config);
@@ -101,11 +92,6 @@ export async function getEditorialBoard(signal) {
 }
 
 export async function getCategoryArticles(slug, district = "", signal) {
-  if (DEMO_MODE) {
-    const articles = demoArticles().filter((article) => article.category === slug &&
-      (!district || article.districts.some((item) => item.slug === district)));
-    return { articles, error: false };
-  }
   const query = new URLSearchParams({ category: slug, ...(district ? { district } : {}) });
   try {
     const rows = await list(`articles/?${query}`, signal);

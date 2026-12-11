@@ -153,5 +153,3 @@
   .cms-article-list li { grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
   .cms-row-actions { grid-column: 1 / -1; justify-content: start; }
 }
-
-.cms-local-preview { border: 1px solid #dccbab; background: #fff1d8; color: #754b0f; border-radius: 7px; padding: 7px 9px; font-size: 12px; margin-bottom: 12px; }

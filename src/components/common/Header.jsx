@@ -3,7 +3,6 @@ import { ArrowRight, CalendarDays, House, Menu, Moon, Newspaper, Search, Sun, X 
 import { useLocation, useNavigate } from "react-router-dom";
 import Link from "./Link";
 import { useNews } from "@/components/news/NewsProvider";
-import { DEMO_MODE } from "@/lib/news-config";
 import { navigationItems } from "@/lib/navigation";
 import { Brand } from "./NewsElements";
 import BreakingTicker from "./BreakingTicker";
@@ -101,7 +100,7 @@ export default function Header({ english = false }) {
           ))}
         </div>
       </nav>
-      <BreakingTicker demo={DEMO_MODE} />
+      <BreakingTicker />
       {panel && (
         <dialog className="publication-dialog" ref={dialog}
           aria-label={panel === "search" ? "সংবাদ খুঁজুন" : "সব বিভাগ"}

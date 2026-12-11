@@ -34,20 +34,17 @@ function articlePreviews(config) {
   };
 }
 
-export default defineConfig(({ mode, command }) => {
+export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "NEWS_");
   const target = (env.NEWS_API_BASE_URL || API_BASE).replace(/\/+$/, "");
   const tenant = env.NEWS_TENANT_SLUG || TENANT_SLUG;
-
-  const demo = env.NEWS_DEMO_MODE === "true" ||
-    (!env.NEWS_DEMO_MODE && command === "serve" && mode === "development" && !tenant);
 
   return {
     plugins: [
       react(),
       tailwindcss(),
-      articlePreviews({ apiBase: target, tenant, demo, origin: env.NEWS_SITE_ORIGIN }),
-      ...(tenant && !demo ? [{
+      articlePreviews({ apiBase: target, tenant, origin: env.NEWS_SITE_ORIGIN }),
+      ...(tenant ? [{
         name: "preconnect-to-news-api",
         transformIndexHtml: () => [{
           tag: "link",
@@ -58,7 +55,7 @@ export default defineConfig(({ mode, command }) => {
     ],
     resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
     define: Object.fromEntries(
-      ["NEWS_API_BASE_URL", "NEWS_TENANT_SLUG", "NEWS_SITE_ORIGIN", "NEWS_DEMO_MODE"]
+      ["NEWS_API_BASE_URL", "NEWS_TENANT_SLUG", "NEWS_SITE_ORIGIN"]
         .map((key) => [`import.meta.env.${key}`, JSON.stringify(env[key] || "")])
     ),
     server: {

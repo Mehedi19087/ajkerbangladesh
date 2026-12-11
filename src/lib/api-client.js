@@ -1,4 +1,4 @@
-import { API_BASE, DEMO_MODE, TENANT_SLUG } from "./news-config.js";
+import { API_BASE, TENANT_SLUG } from "./news-config.js";
 
 const TOKEN_KEY = "ajkb_access_token";
 const REFRESH_KEY = "ajkb_refresh_token";
@@ -63,7 +63,7 @@ async function refreshAccessToken(refreshToken) {
 }
 
 export async function apiFetch(path, opts = {}) {
-  if (DEMO_MODE || !TENANT_SLUG) {
+  if (!TENANT_SLUG) {
     throw new ApiError("অ্যাডমিন চালু করতে সংবাদপত্রের API সংযোগ কনফিগার করুন।", 503);
   }
   const { auth = false, isForm = false, headers, ...rest } = opts;

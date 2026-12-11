@@ -6,7 +6,6 @@ import { cacheNewsRequest } from '../src/lib/news-cache.js';
 import { DEFAULT_CATEGORIES, navigationItems, isHomeCategory } from '../src/lib/navigation.js';
 
 process.env.NEWS_TENANT_SLUG = 'ajkb-test';
-process.env.NEWS_DEMO_MODE = 'false';
 const { getArticles, getCategories, getArticle, getCategoryArticles, newsRequest } = await import('../src/lib/news.js');
 const { renderArticlePage } = await import('../src/lib/article-page.server.js');
 
@@ -145,9 +144,8 @@ test('article previews use the site shell for missing, unpublished, or unavailab
   assert.deepEqual(await renderArticlePage(html, article.slug), { status: 200, html });
 });
 
-test('unconfigured and demo requests do not contact the shared API', async (t) => {
+test('unconfigured requests do not contact the shared API', async (t) => {
   const fetch = t.mock.method(globalThis, 'fetch', async () => json([]));
   await assert.rejects(newsRequest('articles/', {}, { tenant: '' }), /tenant is not configured/);
-  assert.deepEqual(await newsRequest('articles/', {}, { demo: true }), []);
   assert.equal(fetch.mock.callCount(), 0);
 });

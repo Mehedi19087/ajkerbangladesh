@@ -140,7 +140,6 @@ export default function AdminWorkspace() {
           </Link>
         </header>
         <main id="cms-main" className="cms-main" tabIndex={-1}>
-          {import.meta.env.DEV && import.meta.env.MODE === "newsroom-preview" && <p className="cms-local-preview">লোকাল প্রিভিউ · এই পরিবর্তনগুলো নমুনা ডেটায় হচ্ছে</p>}
           <Outlet />
         </main>
       </div>

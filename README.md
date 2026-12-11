@@ -6,10 +6,11 @@ Bengali newspaper frontend based on the public routes and CMS workflows in the l
 
 ```sh
 npm ci
+cp .env.example .env.local
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Without a configured tenant, the development server shows a labeled demo edition with sample copy and generated images. The demo makes no requests to the shared API and cannot submit CMS changes.
+Open [localhost:3000](http://localhost:3000). The local configuration uses the publication’s Django API.
 
 ## Live API setup
 
@@ -18,9 +19,8 @@ Copy `.env.example` to `.env.local` or configure the equivalent environment vari
 | Setting | Value |
 | --- | --- |
 | `NEWS_API_BASE_URL` | The shared Django API origin. The existing backend URL is in the example. |
-| `NEWS_TENANT_SLUG` | The confirmed active tenant slug for **আজকে বাংলাদেশ**. |
+| `NEWS_TENANT_SLUG` | Use `ajkebangladesh` for **আজকে বাংলাদেশ**. |
 | `NEWS_SITE_ORIGIN` | The production frontend origin, used for canonical links and article share previews. |
-| `NEWS_DEMO_MODE` | Defaults to demo in development when a slug is missing. Set to `true` for an explicit demo build or leave unset for live mode with a verified slug. |
 
 The shared backend can resolve an unknown slug to its default publication. Verify that categories and articles belong to this publication before setting the slug. A blank slug disables live requests. Confirm the site's editor account and publish the client's contact and advertising details before launch.
 
@@ -55,12 +55,3 @@ npm test
 npm run lint
 npm run build
 ```
-
-Demo images in `public/images/demo/` were made with the built-in ImageGen tool. The demo edition identifies the images as illustrative. The five-second video animates the generated river image.
-
-Image prompts used for the preview
-
-- Photorealistic editorial architectural photograph for a clearly marked demo Bengali newspaper, landscape 16:9. Bangladesh National Parliament (Jatiya Sangsad Bhaban) in Dhaka across the reflecting lake, authentic Louis Kahn concrete geometric shapes and openings, small Bangladesh flag, leafy shore, lavender blue dusk with warm pink horizon, restrained documentary color and high visual clarity. Wide composition with building centered. No people, no text, no watermark.
-- Landscape 16:9 documentary sports photograph for a clearly marked Bengali newspaper demo. Two anonymous Bangladeshi cricket players practicing on bright grassy outdoor field, one batsman in green with red trim, a white wicket and a teammate, mid-action, soft daylight, authentic local cricket setting, editorial realism. No text, no logos, no watermark.
-- Landscape 16:9 documentary photograph for a clearly marked Bengali newspaper demo. Morning neighborhood vegetable bazaar in Dhaka Bangladesh, abundant baskets of red tomatoes and vegetables in foreground and anonymous vendors softly visible, natural street light, vivid but realistic documentary colors. No signage text, no watermark.
-- Landscape 16:9 documentary photograph for a clearly marked Bengali newspaper demo. Small traditional wooden boats with anonymous passengers in the blue-green river in rural Bangladesh, misty morning and low golden sun over lush green banks, natural documentary photography, wide composition, no text or watermark.
